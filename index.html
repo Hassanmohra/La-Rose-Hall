@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صالة لاروز | La Rose Hall - لحجوزات الأفراح والمناسبات الملكية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#07070c',
+                            900: '#0d0d16',
+                            800: '#151524',
+                            700: '#1e1e33',
+                        },
+                        gold: {
+                            300: '#f5d782',
+                            400: '#e5bc53',
+                            500: '#d4a331',
+                            600: '#b3821c',
+                        },
+                        royal: {
+                            500: '#7c3aed',
+                            600: '#6d28d9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #07070c;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(21, 21, 36, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-gold {
+            background: linear-gradient(145deg, rgba(229, 188, 83, 0.12), rgba(21, 21, 36, 0.8));
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(229, 188, 83, 0.35);
+        }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #f5d782 0%, #d4a331 50%, #f5d782 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #e5bc53 0%, #b3821c 100%);
+            color: #07070c;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(229, 188, 83, 0.4);
+        }
+        .hero-bg {
+            background: radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.16) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 30%, rgba(212, 163, 49, 0.15) 0%, transparent 45%),
+                        linear-gradient(to bottom, rgba(7, 7, 12, 0.78), rgba(7, 7, 12, 0.98)),
+                        url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07070c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27273f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a331;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-dark-950">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-dark-950 font-black text-xl shadow-lg shadow-gold-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight text-white">صالة <span class="text-gradient-gold">لاروز</span></span>
+                        <span class="block text-[11px] text-slate-400 -mt-1">La Rose Royal Hall</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+                    <a href="#home" class="hover:text-gold-400 transition">الرئيسية</a>
+                    <a href="#features" class="hover:text-gold-400 transition">تجهيزات الصالة</a>
+                    <a href="#packages" class="hover:text-gold-400 transition">الباقات والأسعار</a>
+                    <a href="#services" class="hover:text-gold-400 transition">الخدمات المشمولة</a>
+                    <a href="#booking" class="hover:text-gold-400 transition">احجز ليلتك</a>
+                </div>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="hidden sm:inline-flex items-center gap-2 btn-gold px-5 py-2.5 rounded-xl font-bold text-sm">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>احجز الآن</span>
+                    </a>
+                    <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-xl glass flex items-center justify-center text-slate-200 hover:text-gold-400">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass border-t border-white/10 px-4 pt-3 pb-6 space-y-3">
+            <a href="#home" class="block py-2 text-slate-200 hover:text-gold-400 font-semibold">الرئيسية</a>
+            <a href="#features" class="block py-2 text-slate-200 hover:text-gold-400 font-semibold">تجهيزات الصالة</a>
+            <a href="#packages" class="block py-2 text-slate-200 hover:text-gold-400 font-semibold">الباقات والأسعار</a>
+            <a href="#services" class="block py-2 text-slate-200 hover:text-gold-400 font-semibold">الخدمات المشمولة</a>
+            <a href="#booking" class="block py-2 text-center btn-gold rounded-xl font-bold mt-2">احجز موعدك الآن</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-28 pb-16 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Right Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-gold text-gold-300 text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>افتتاح جديد لعام 2026 • فخامة ملكية استثنائية في غزة</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
+                        اصنع ليلة العمر في <span class="text-gradient-gold">أرقى الأماكن الملكية</span> بكل سهولة
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        صالة لاروز وجهتك المثالية لحفل زفاف متكامل؛ نجمع لك سحر الإضاءة، فخامة الكوشة، رُقي الضيافة، وعدسات التصوير الاحترافي بحجز إلكتروني فوري.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#booking" class="btn-gold px-7 py-3.5 rounded-xl font-extrabold text-base flex items-center gap-2">
+                            <span>احجز موعدك في لاروز</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        <a href="#packages" class="glass hover:border-gold-400/50 text-white px-7 py-3.5 rounded-xl font-bold text-base transition flex items-center gap-2">
+                            <i class="fa-solid fa-gem text-gold-400"></i>
+                            <span>استكشف الباقات</span>
+                        </a>
+                    </div>
+
+                    <!-- Fresh Project Highlights (Tailored for a brand-new hall) -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-gradient-gold">فرعان</div>
+                            <div class="text-xs sm:text-sm text-slate-400">شارع النفق والوحدة</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-gradient-gold">تجهيز 2026</div>
+                            <div class="text-xs sm:text-sm text-slate-400">أحدث إضاءة وكوشات</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-gradient-gold">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-400">خدمة متكاملة ومضمونة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Left Quick Availability Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-gold rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                        <div class="absolute -top-16 -left-16 w-40 h-40 bg-gold-500/10 rounded-full blur-2xl"></div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-white">احجز ليلتك في صالة لاروز</h3>
+                                <p class="text-xs text-slate-400 mt-1">اختر الفرع والتاريخ للانتقال الفوري للحجز</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+                                <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                            </div>
+                        </div>
+
+                        <form id="quickCheckForm" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">فرع صالة لاروز</label>
+                                <select id="quickBranch" class="w-full bg-dark-900/90 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                                    <option value="غزة - شارع النفق">غزة - شارع النفق</option>
+                                    <option value="غزة - شارع الوحدة">غزة - شارع الوحدة</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">تاريخ المناسبة</label>
+                                <input type="date" id="quickDate" required class="w-full bg-dark-900/90 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">الباقة المفضلة</label>
+                                <select id="quickPackage" class="w-full bg-dark-900/90 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                                    <option value="classic">الأناقة الكلاسيكية ($400)</option>
+                                    <option value="royal" selected>الباقة الملكية الذهبية ($700)</option>
+                                    <option value="vip">الباقة الماسية VIP ($1,300 - قابل للمراعاة)</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="w-full btn-gold py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 mt-2">
+                                <span>متابعة وتخصيص الحجز</span>
+                                <i class="fa-solid fa-check-circle"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- La Rose Hall Features & Facilities Section -->
+    <section id="features" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-gold-400 font-bold text-sm tracking-wider uppercase">تجهيزات استثنائية</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">أقسام ومميزات <span class="text-gradient-gold">صالة لاروز</span></h2>
+                    <p class="text-slate-400 text-sm mt-2 max-w-xl">صُممت صالة لاروز بعناية لتمنحك تجربة ملكية متكاملة بأحدث التقنيات والديكورات العصرية.</p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="featureFilters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-gold-500 text-dark-950 transition">الكل</button>
+                    <button data-filter="hall" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold glass text-slate-300 hover:text-white transition">القاعة والديكور</button>
+                    <button data-filter="tech" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold glass text-slate-300 hover:text-white transition">الإضاءة والصوت</button>
+                    <button data-filter="hospitality" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold glass text-slate-300 hover:text-white transition">الضيافة والراحة</button>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div id="featuresGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-20 bg-dark-900/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-gold-400 font-bold text-sm">باقات صالة لاروز</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">اختر الباقة المناسبة <span class="text-gradient-gold">لليلة عمرك</span></h2>
+                <p class="text-slate-400 text-sm mt-3">باقات مرنة ومصممة بعناية لتناسب مختلف التطلعات مع إمكانية إضافة الخدمات حسب رغبتك.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Classic Package -->
+                <div class="glass rounded-3xl p-8 flex flex-col justify-between hover:border-white/20 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-bold">الباقة الأساسية</span>
+                            <i class="fa-solid fa-star text-slate-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white">الأناقة الكلاسيكية</h3>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-white">$400</span>
+                            <span class="text-xs text-slate-400">/ للحفل</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">خيار أنيق ومثالي لحفل زفاف راقٍ بتكلفة اقتصادية.</p>
+
+                        <ul class="space-y-3 mt-6 pt-6 border-t border-white/10 text-sm text-slate-300">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> حجز صالة لاروز بالكامل</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> كوشة عصرية بتصميم أنيق</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> نظام إضاءة وصوت أساسي</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> طاقم استقبال وتنظيم</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndScroll('classic')" class="w-full mt-8 py-3 rounded-xl glass hover:bg-gold-500 hover:text-dark-950 font-bold text-sm transition">
+                        اختيار الأناقة الكلاسيكية
+                    </button>
+                </div>
+
+                <!-- Royal Gold Package (Featured) -->
+                <div class="glass-gold rounded-3xl p-8 flex flex-col justify-between relative transform lg:-translate-y-3 shadow-2xl shadow-gold-500/10">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 btn-gold px-4 py-1 rounded-full text-xs font-black shadow-lg">
+                        الأكثر طلباً
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-gold-500/20 text-gold-300 text-xs font-bold">توازن مثالي</span>
+                            <i class="fa-solid fa-crown text-gold-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white">الباقة الملكية الذهبية</h3>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="text-4xl font-black text-gradient-gold">$700</span>
+                            <span class="text-xs text-slate-400">/ للحفل</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-2">تجهيزات ملكية متكاملة تجمع بين الفخامة والتميز.</p>
+
+                        <ul class="space-y-3 mt-6 pt-6 border-t border-gold-400/20 text-sm text-slate-200">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> حجز صالة لاروز مع تجهيز ملكي</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> كوشة ملكية فاخرة مع تنسيق زهور</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> إضاءة ذكية + DJ ومؤثرات زفة</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> غرفة تجهيز خاصة للعروسين</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> أولوية في اختيار المواعيد</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndScroll('royal')" class="w-full mt-8 py-3.5 rounded-xl btn-gold font-extrabold text-sm">
+                        اختيار الباقة الملكية الذهبية
+                    </button>
+                </div>
+
+                <!-- Diamond VIP Package -->
+                <div class="glass rounded-3xl p-8 flex flex-col justify-between border border-royal-500/30 hover:border-royal-500/60 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-royal-500/20 text-purple-300 text-xs font-bold">قابل للمراعاة</span>
+                            <i class="fa-solid fa-gem text-purple-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white">الباقة الماسية VIP</h3>
+                        <div class="mt-4 flex items-baseline gap-2">
+                            <span class="text-4xl font-black text-white">$1,300</span>
+                            <span class="text-xs text-gold-400 font-bold">(قابل للمراعاة)</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">التجربة الأرقى والأشمل في صالة لاروز بكل التفاصيل.</p>
+
+                        <ul class="space-y-3 mt-6 pt-6 border-t border-white/10 text-sm text-slate-300">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> حجز صالة لاروز بأعلى مستوى تجهيز VIP</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> تصميم كوشة خاصة حسب طلب العروسين</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> عروض إضاءة ليزر، شرار بارد، ودخان كثيف</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> مشرف حفل خاص مخصص لخدمة العروسين</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-400"></i> مرونة ومراعاة خاصة في السعر والترتيبات</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndScroll('vip')" class="w-full mt-8 py-3 rounded-xl glass hover:bg-royal-600 hover:text-white font-bold text-sm transition">
+                        اختيار الباقة الماسية VIP
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Included / Add-on Services Section -->
+    <section id="services" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-gold-400 font-bold text-sm">خدمات متكاملة ضمن الحجز</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">كل ما تحتاجه <span class="text-gradient-gold">تحت سقف واحد</span></h2>
+                <p class="text-slate-400 text-sm mt-3">يمكنك إضافة أي من هذه الخدمات الاحترافية مباشرة إلى حجزك في صالة لاروز وسيتم احتسابها تلقائياً في ملخص التكلفة.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="glass rounded-2xl p-6 flex flex-col justify-between hover:border-gold-400/40 transition group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white">التصوير السينمائي</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-2">
+                            توثيق كل لحظة بأحدث كاميرات السينما 4K وتصوير جوي احترافي ومونتاج فوري.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">ابتداءً من <strong class="text-gold-400 text-base">$550</strong></span>
+                        <button onclick="toggleAddonFromCard('photo')" class="text-xs font-bold text-gold-400 hover:underline">+ أضف للحجز</button>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass rounded-2xl p-6 flex flex-col justify-between hover:border-gold-400/40 transition group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-couch"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white">تصميم الكوشة والديكور</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-2">
+                            تصاميم هندسية عصرية وكلاسيكية مع تنسيق الزهور الطبيعية والإضاءة الذكية.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">ابتداءً من <strong class="text-gold-400 text-base">$700</strong></span>
+                        <button onclick="toggleAddonFromCard('kosha')" class="text-xs font-bold text-gold-400 hover:underline">+ أضف للحجز</button>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass rounded-2xl p-6 flex flex-col justify-between hover:border-gold-400/40 transition group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white">الضيافة والبوفيه الفاخر</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-2">
+                            قوائم طعام شرقية وغربية فاخرة مع طاقم ضيافة مدرب بأعلى معايير الفندقة.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">ابتداءً من <strong class="text-gold-400 text-base">$950</strong></span>
+                        <button onclick="toggleAddonFromCard('catering')" class="text-xs font-bold text-gold-400 hover:underline">+ أضف للحجز</button>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass rounded-2xl p-6 flex flex-col justify-between hover:border-gold-400/40 transition group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white">الزفة والمؤثرات الصوتية</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-2">
+                            أنظمة صوت محيطية، DJ محترف، عروض إضاءة ليزر، وشرار بارد آمن داخل القاعات.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">ابتداءً من <strong class="text-gold-400 text-base">$400</strong></span>
+                        <button onclick="toggleAddonFromCard('zaffa')" class="text-xs font-bold text-gold-400 hover:underline">+ أضف للحجز</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking & Live Cost Calculator Section -->
+    <section id="booking" class="py-20 bg-dark-900/70 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold-400 font-bold text-sm">الحجز الإلكتروني لصالة لاروز</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">تفاصيل الحجز <span class="text-gradient-gold">والتخصيص</span></h2>
+                <p class="text-slate-400 text-sm mt-2">خصص باقتك وخدماتك لصالة لاروز وشاهد التكلفة التقديرية مباشرة.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Booking Form -->
+                <div class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8">
+                    <form id="bookingForm" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">الاسم الكامل للعريس / صاحب الحجز *</label>
+                                <input type="text" id="clientName" required placeholder="أدخل اسمك الكامل" class="w-full bg-dark-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الجوال / الواتساب *</label>
+                                <input type="tel" id="clientPhone" required placeholder="مثال: 059XXXXXXX" class="w-full bg-dark-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">فرع صالة لاروز *</label>
+                                <select id="bookingBranch" class="w-full bg-dark-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                                    <option value="غزة - شارع النفق">غزة - شارع النفق</option>
+                                    <option value="غزة - شارع الوحدة">غزة - شارع الوحدة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">تاريخ المناسبة *</label>
+                                <input type="date" id="bookingDate" required class="w-full bg-dark-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">فترة الحفل</label>
+                                <select id="bookingPeriod" class="w-full bg-dark-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                                    <option value="فترة مسائية (7:00 م - 11:30 م)">فترة مسائية (7:00 م - 11:30 م)</option>
+                                    <option value="فترة عصريّة (3:30 م - 6:30 م)">فترة عصريّة (3:30 م - 6:30 م)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">الباقة الأساسية للصالة *</label>
+                                <select id="bookingPackage" class="w-full bg-dark-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                                    <option value="classic">الأناقة الكلاسيكية ($400)</option>
+                                    <option value="royal" selected>الباقة الملكية الذهبية ($700)</option>
+                                    <option value="vip">الباقة الماسية VIP ($1,300 - قابل للمراعاة)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Add-ons Checkboxes -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2.5">الخدمات الإضافية ضمن الحجز (اختياري):</label>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <label class="flex items-center justify-between p-3.5 rounded-xl bg-dark-950/70 border border-white/10 cursor-pointer hover:border-gold-400/50 transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="checkbox" id="addon-photo" value="550" data-name="التصوير السينمائي" class="addon-checkbox w-4 h-4 accent-amber-400">
+                                        <span class="text-xs font-bold text-slate-200">التصوير السينمائي</span>
+                                    </div>
+                                    <span class="text-xs font-extrabold text-gold-400">+$550</span>
+                                </label>
+
+                                <label class="flex items-center justify-between p-3.5 rounded-xl bg-dark-950/70 border border-white/10 cursor-pointer hover:border-gold-400/50 transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="checkbox" id="addon-kosha" value="700" data-name="تصميم الكوشة والديكور" class="addon-checkbox w-4 h-4 accent-amber-400">
+                                        <span class="text-xs font-bold text-slate-200">تصميم الكوشة والديكور</span>
+                                    </div>
+                                    <span class="text-xs font-extrabold text-gold-400">+$700</span>
+                                </label>
+
+                                <label class="flex items-center justify-between p-3.5 rounded-xl bg-dark-950/70 border border-white/10 cursor-pointer hover:border-gold-400/50 transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="checkbox" id="addon-catering" value="950" data-name="الضيافة والبوفيه الفاخر" class="addon-checkbox w-4 h-4 accent-amber-400">
+                                        <span class="text-xs font-bold text-slate-200">الضيافة والبوفيه الفاخر</span>
+                                    </div>
+                                    <span class="text-xs font-extrabold text-gold-400">+$950</span>
+                                </label>
+
+                                <label class="flex items-center justify-between p-3.5 rounded-xl bg-dark-950/70 border border-white/10 cursor-pointer hover:border-gold-400/50 transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <input type="checkbox" id="addon-zaffa" value="400" data-name="الزفة والمؤثرات الصوتية" class="addon-checkbox w-4 h-4 accent-amber-400">
+                                        <span class="text-xs font-bold text-slate-200">الزفة والمؤثرات الصوتية</span>
+                                    </div>
+                                    <span class="text-xs font-extrabold text-gold-400">+$400</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">ملاحظات أو طلبات إضافية</label>
+                            <textarea id="bookingNotes" rows="2" placeholder="أي تفاصيل خاصة تود إضافتها لحفلك في صالة لاروز..." class="w-full bg-dark-950/80 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-gold py-4 rounded-xl font-black text-base flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>تأكيد طلب الحجز في صالة لاروز</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Live Cost Summary Card -->
+                <div class="lg:col-span-5 glass-gold rounded-3xl p-6 sm:p-8 sticky top-24">
+                    <div class="flex items-center justify-between pb-4 border-b border-gold-400/20">
+                        <h3 class="text-xl font-extrabold text-white">ملخص التكلفة التقديرية</h3>
+                        <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">صالة لاروز</span>
+                    </div>
+
+                    <div class="space-y-3.5 py-5 text-sm">
+                        <div class="flex justify-between text-slate-300">
+                            <span>الفرع المختار:</span>
+                            <span id="summaryBranch" class="font-bold text-white">غزة - شارع النفق</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>تاريخ المناسبة:</span>
+                            <span id="summaryDate" class="font-bold text-white">لم يُحدد بعد</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300 pt-2 border-t border-white/10">
+                            <span id="summaryPkgName">الباقة الملكية الذهبية:</span>
+                            <span id="summaryPkgPrice" class="font-extrabold text-gold-400">$700</span>
+                        </div>
+
+                        <!-- Dynamic Addons List -->
+                        <div id="summaryAddonsList" class="space-y-2 pt-2 border-t border-white/10">
+                            <div class="text-xs text-slate-400">لا توجد خدمات إضافية مختارة حالياً</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-gold-400/30">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="block text-xs text-slate-300">الإجمالي التقديري</span>
+                                <span id="negotiableNote" class="hidden text-[11px] text-gold-300 font-bold">* الباقة الماسية VIP قابلة للمراعاة</span>
+                            </div>
+                            <span id="summaryTotal" class="text-3xl font-black text-gradient-gold">$700</span>
+                        </div>
+
+                        <button type="button" onclick="sendWhatsAppDirectly()" class="w-full mt-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-600/20">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>استفسار أو حجز سريع عبر واتساب</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact -->
+    <footer id="contact" class="bg-dark-950 border-t border-white/10 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-dark-950 font-black text-lg">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <span class="text-2xl font-extrabold text-white">صالة <span class="text-gradient-gold">لاروز</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        صالة لاروز للأفراح والمناسبات الملكية في غزة. نصنع لك ذكريات تدوم مدى الحياة بأرقى التجهيزات والخدمات المتكاملة.
+                    </p>
+                </div>
+
+                <!-- Available Branches -->
+                <div>
+                    <h4 class="text-base font-extrabold text-white mb-4">فروعنا المتاحة</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></span>
+                            <span>غزة - شارع النفق</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></span>
+                            <span>غزة - شارع الوحدة</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-base font-extrabold text-white mb-4">تواصل معنا</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li>
+                            <a href="https://wa.me/972595346895" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-gold-400 transition">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-brands fa-whatsapp"></i></span>
+                                <span>للتواصل عبر واتس اب</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/hassan.mohra.2025" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-gold-400 transition">
+                                <span class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center"><i class="fa-brands fa-facebook-f"></i></span>
+                                <span>للتواصل عبر فيس بوك</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/ha77an_x220/?hl=ar" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-gold-400 transition">
+                                <span class="w-8 h-8 rounded-lg bg-pink-500/15 text-pink-400 flex items-center justify-center"><i class="fa-brands fa-instagram"></i></span>
+                                <span>للتواصل عبر انستغرام</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:demidou12@gmail.com" class="flex items-center gap-3 hover:text-gold-400 transition">
+                                <span class="w-8 h-8 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center"><i class="fa-solid fa-envelope"></i></span>
+                                <span>للتواصل عبر الايميل الشخصي</span>
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-400 text-xs pt-1">
+                            <i class="fa-solid fa-clock text-gold-400"></i>
+                            <span>متاحون للرد والاستفسارات طوال الأسبوع</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 صالة لاروز (La Rose Hall). جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-4">
+                    <a href="https://wa.me/972595346895" target="_blank" rel="noopener noreferrer" title="واتساب" class="hover:text-emerald-400 transition text-base"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/hassan.mohra.2025" target="_blank" rel="noopener noreferrer" title="فيسبوك" class="hover:text-blue-400 transition text-base"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/ha77an_x220/?hl=ar" target="_blank" rel="noopener noreferrer" title="إنستغرام" class="hover:text-pink-400 transition text-base"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="mailto:demidou12@gmail.com" title="البريد الإلكتروني" class="hover:text-gold-400 transition text-base"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/972595346895" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب" class="fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center text-2xl shadow-2xl shadow-emerald-500/40 hover:scale-110 transition">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-gold rounded-3xl max-w-md w-full p-7 text-center space-y-5 relative animate-fade-in">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-black text-white">تم تسجيل طلب حجزك بنجاح!</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                شكراً لاختيارك <strong class="text-gold-400">صالة لاروز</strong>. رقم الطلب المرجعي الخاص بك هو:
+                <span id="bookingRefCode" class="block mt-2 text-lg font-black text-gold-300 tracking-widest bg-dark-950/80 py-2 rounded-xl border border-gold-400/30">LR-2026-001</span>
+            </p>
+            <div class="flex flex-col gap-2.5 pt-2">
+                <button id="modalSendWaBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>إرسال تفاصيل الحجز الآن عبر واتساب</span>
+                </button>
+                <button onclick="closeConfirmModal()" class="w-full py-2.5 rounded-xl glass text-slate-300 hover:text-white text-xs font-bold">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // La Rose Hall Features Data
+        const hallFeatures = [
+            {
+                title: "القاعة الرئيسية الملكية",
+                category: "hall",
+                badge: "تصميم حديث 2026",
+                desc: "مساحة رحبة بتصميم معماري فاخر وسقف مرتفع مزين بثريات كريستالية تمنح الحفل هيبة ملكية.",
+                image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80",
+                icon: "fa-crown"
+            },
+            {
+                title: "منصة الكوشة الملكية",
+                category: "hall",
+                badge: "ديكورات متنوعة",
+                desc: "تصاميم كوشة عصرية وكلاسيكية قابلة للتخصيص بالزهور الطبيعية والإضاءة المخفية.",
+                image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
+                icon: "fa-couch"
+            },
+            {
+                title: "أنظمة الإضاءة الذكية والليزر",
+                category: "tech",
+                badge: "تقنية DMX",
+                desc: "إضاءة مسرحية متحركة تتماشى مع لحظات الزفة والدخول وتبرز جمال الصور والفيديو.",
+                image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80",
+                icon: "fa-lightbulb"
+            },
+            {
+                title: "هندسة الصوت والـ DJ",
+                category: "tech",
+                badge: "صوت محيطي",
+                desc: "توزيع صوتي احترافي نقي يغطي كافة أرجاء الصالة مع مؤثرات الشرار البارد الآمن.",
+                image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80",
+                icon: "fa-volume-high"
+            },
+            {
+                title: "جناح تجهيز العروسين",
+                category: "hospitality",
+                badge: "خصوصية تامة",
+                desc: "غرفة خاصة مجهزة بالكامل لراحة العروسين قبل الدخول وأثناء استراحات التصوير.",
+                image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+                icon: "fa-door-closed"
+            },
+            {
+                title: "ركن الضيافة والاستقبال",
+                category: "hospitality",
+                badge: "خدمة راقية",
+                desc: "مدخل استقبال فاخر وطاقم ضيافة مدرب لتقديم أرقى الخدمات لضيوفكم الكرام.",
+                image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80",
+                icon: "fa-champagne-glasses"
+            }
+        ];
+
+        const featuresGrid = document.getElementById('featuresGrid');
+        function renderFeatures(filter = 'all') {
+            const filtered = filter === 'all' ? hallFeatures : hallFeatures.filter(f => f.category === filter);
+            featuresGrid.innerHTML = filtered.map(item => `
+                <div class="glass rounded-3xl overflow-hidden group hover:border-gold-400/40 transition flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/30 to-transparent"></div>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full glass-gold text-gold-300 text-xs font-bold">${item.badge}</span>
+                            <div class="absolute bottom-4 right-4 w-10 h-10 rounded-xl bg-gold-500 text-dark-950 flex items-center justify-center font-bold shadow-lg">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-extrabold text-white group-hover:text-gold-400 transition">${item.title}</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mt-2">${item.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        renderFeatures();
+
+        // Filter Buttons Logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-gold-500', 'text-dark-950');
+                    b.classList.add('glass', 'text-slate-300');
+                });
+                btn.classList.remove('glass', 'text-slate-300');
+                btn.classList.add('bg-gold-500', 'text-dark-950');
+                renderFeatures(btn.dataset.filter);
+            });
+        });
+
+        // Packages Data
+        const packagesData = {
+            classic: { name: "الأناقة الكلاسيكية", price: 400, negotiable: false },
+            royal: { name: "الباقة الملكية الذهبية", price: 700, negotiable: false },
+            vip: { name: "الباقة الماسية VIP", price: 1300, negotiable: true }
+        };
+
+        // DOM Elements for Calculator
+        const bookingBranch = document.getElementById('bookingBranch');
+        const bookingDate = document.getElementById('bookingDate');
+        const bookingPackage = document.getElementById('bookingPackage');
+        const addonCheckboxes = document.querySelectorAll('.addon-checkbox');
+
+        const summaryBranch = document.getElementById('summaryBranch');
+        const summaryDate = document.getElementById('summaryDate');
+        const summaryPkgName = document.getElementById('summaryPkgName');
+        const summaryPkgPrice = document.getElementById('summaryPkgPrice');
+        const summaryAddonsList = document.getElementById('summaryAddonsList');
+        const summaryTotal = document.getElementById('summaryTotal');
+        const negotiableNote = document.getElementById('negotiableNote');
+
+        function updateSummary() {
+            summaryBranch.textContent = bookingBranch.value;
+            summaryDate.textContent = bookingDate.value ? bookingDate.value : "لم يُحدد بعد";
+
+            const selectedPkg = packagesData[bookingPackage.value];
+            summaryPkgName.textContent = selectedPkg.name + ":";
+            summaryPkgPrice.textContent = "$" + selectedPkg.price.toLocaleString();
+
+            if (selectedPkg.negotiable) {
+                negotiableNote.classList.remove('hidden');
+            } else {
+                negotiableNote.classList.add('hidden');
+            }
+
+            let total = selectedPkg.price;
+            let selectedAddonsHTML = "";
+
+            addonCheckboxes.forEach(cb => {
+                if (cb.checked) {
+                    const price = parseInt(cb.value, 10);
+                    total += price;
+                    selectedAddonsHTML += `
+                        <div class="flex justify-between text-xs text-slate-300">
+                            <span>+ ${cb.dataset.name}</span>
+                            <span class="font-bold text-gold-400">$${price}</span>
+                        </div>
+                    `;
+                }
+            });
+
+            summaryAddonsList.innerHTML = selectedAddonsHTML || '<div class="text-xs text-slate-400">لا توجد خدمات إضافية مختارة حالياً</div>';
+            summaryTotal.textContent = "$" + total.toLocaleString();
+        }
+
+        bookingBranch.addEventListener('change', updateSummary);
+        bookingDate.addEventListener('change', updateSummary);
+        bookingPackage.addEventListener('change', updateSummary);
+        addonCheckboxes.forEach(cb => cb.addEventListener('change', updateSummary));
+
+        // Quick Check Form in Hero
+        document.getElementById('quickCheckForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            bookingBranch.value = document.getElementById('quickBranch').value;
+            bookingDate.value = document.getElementById('quickDate').value;
+            bookingPackage.value = document.getElementById('quickPackage').value;
+            updateSummary();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Select Package from Cards
+        function selectPackageAndScroll(pkgKey) {
+            bookingPackage.value = pkgKey;
+            updateSummary();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Addon from Service Cards
+        function toggleAddonFromCard(addonKey) {
+            const cb = document.getElementById('addon-' + addonKey);
+            if (cb) {
+                cb.checked = true;
+                updateSummary();
+            }
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Build WhatsApp Message
+        function buildWhatsAppURL(refCode = "") {
+            const name = document.getElementById('clientName').value || "عميل جديد";
+            const phone = document.getElementById('clientPhone').value || "غير محدد";
+            const branch = bookingBranch.value;
+            const date = bookingDate.value || "غير محدد";
+            const period = document.getElementById('bookingPeriod').value;
+            const pkg = packagesData[bookingPackage.value];
+            const notes = document.getElementById('bookingNotes').value;
+
+            let addons = [];
+            addonCheckboxes.forEach(cb => {
+                if (cb.checked) addons.push(`${cb.dataset.name} ($${cb.value})`);
+            });
+
+            let msg = `مرحباً صالة لاروز 👑، أرغب في حجز/الاستفسار عن حفل زفاف:\n`;
+            if (refCode) msg += `• رقم الطلب: ${refCode}\n`;
+            msg += `• الاسم: ${name}\n`;
+            msg += `• الجوال: ${phone}\n`;
+            msg += `• الفرع: ${branch}\n`;
+            msg += `• التاريخ: ${date}\n`;
+            msg += `• الفترة: ${period}\n`;
+            msg += `• الباقة: ${pkg.name} ($${pkg.price}${pkg.negotiable ? ' - قابل للمراعاة' : ''})\n`;
+            msg += `• الخدمات الإضافية: ${addons.length ? addons.join('، ') : 'لا يوجد'}\n`;
+            msg += `• الإجمالي التقديري: ${summaryTotal.textContent}\n`;
+            if (notes) msg += `• ملاحظات: ${notes}`;
+
+            return `https://wa.me/972595346895?text=${encodeURIComponent(msg)}`;
+        }
+
+        function sendWhatsAppDirectly() {
+            window.open(buildWhatsAppURL(), '_blank');
+        }
+
+        // Booking Form Submission
+        const confirmModal = document.getElementById('confirmModal');
+        const bookingRefCode = document.getElementById('bookingRefCode');
+        const modalSendWaBtn = document.getElementById('modalSendWaBtn');
+
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const randomNum = Math.floor(100 + Math.random() * 900);
+            const ref = `LR-2026-${randomNum}`;
+            bookingRefCode.textContent = ref;
+
+            modalSendWaBtn.onclick = () => {
+                window.open(buildWhatsAppURL(ref), '_blank');
+            };
+
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        });
+
+        function closeConfirmModal() {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        }
+
+        // Set min date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('quickDate').setAttribute('min', today);
+        document.getElementById('bookingDate').setAttribute('min', today);
+        updateSummary();
+    </script>
+</body>
+</html>
